@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio profissional de Adriano Cezar Tessaro Junior - Desenvolvedor e Estudante de Tecnologia">
+    <meta name="author" content="Adriano Cezar Tessaro Junior">
+
+    <!-- ✏️ PERSONALIZE: Open Graph / meta tags sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Adriano Tessaro | Portfolio">
+    <meta property="og:description" content="Desenvolvedor e Estudante de Tecnologia — projetos em Arduino, Linux, Python e desenvolvimento Fullstack.">
+    <!-- ✏️ PERSONALIZE: URL pública da imagem de preview (1200x630px) -->
+    <meta property="og:image" content="[URL_DA_IMAGEM_OG_1200x630]">
+    <!-- ✏️ PERSONALIZE: URL pública do seu portfólio (ex: https://deathofc.github.io/portfolio/) -->
+    <meta property="og:url" content="[URL_PUBLICA_DO_PORTFOLIO]">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Adriano Tessaro | Portfolio">
+    <meta name="twitter:description" content="Desenvolvedor e Estudante de Tecnologia.">
+
+    <title>Adriano Tessaro | Portfolio</title>
+
+    <!-- Google Fonts: Space Grotesk (display) + Inter (body) + JetBrains Mono (mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- TailwindCSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        accent: '#8b5cf6',
+                        accent2: '#06b6d4',
+                        accent3: '#ec4899'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Nosso CSS custom -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <!-- Background: orbs radiais animados (CSS puro) -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Canvas 3D Three.js (partículas reativas ao mouse) -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- ===================== NAV ===================== -->
+    <nav class="fixed top-0 left-0 right-0 h-14 z-[100] flex items-center justify-center backdrop-blur-2xl" style="background-color: rgba(5,5,15,0.6); border-bottom: 1px solid var(--border);">
+        <div class="nav-container w-[92%] max-w-6xl flex items-center justify-between">
+            <a href="#home" class="font-display font-bold text-base tracking-tight">
+                <span class="gradient-text">Adriano Tessaro</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-7">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="#formacao" class="nav-link">Formação</a>
+                <a href="#experiencia" class="nav-link">Experiência</a>
+                <a href="#habilidades" class="nav-link">Habilidades</a>
+                <a href="#cursos" class="nav-link">Cursos</a>
+                <a href="#atividades" class="nav-link">Atividades</a>
+                <a href="#projetos" class="nav-link">Projetos</a>
+                <a href="#contato" class="nav-link">Contato</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="theme-btn" aria-label="Alternar tema" class="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background: var(--surface); border: 1px solid var(--border); color: var(--text-primary);">
+                    <i class="fas fa-moon text-sm"></i>
+                </button>
+                <button id="hamburger-btn" aria-label="Abrir menu" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background: var(--surface); border: 1px solid var(--border); color: var(--text-primary);">
+                    <i class="fas fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu mobile fullscreen -->
+    <div class="nav-mobile-overlay" id="mobile-overlay">
+        <a href="#home">Home</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#formacao">Formação</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#atividades">Atividades</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+    </div>
+
+    <main>
+        <!-- ===================== HERO ===================== -->
+        <section class="hero relative min-h-screen flex flex-col items-center justify-center text-center px-5 pt-24 pb-16" id="home">
+            <div class="hero-avatar avatar-pulse w-36 h-36 md:w-40 md:h-40 rounded-full mb-8 flex items-center justify-center text-white text-6xl overflow-hidden" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--glow);">
+                <!-- ✏️ PERSONALIZE: troque a linha <i>...</i> abaixo por:
+                     <img src="foto.jpg" alt="Adriano Tessaro" class="w-full h-full rounded-full object-cover"> -->
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+
+            <span class="section-label hero-label">
+                <i class="fas fa-circle text-[6px] mr-2 animate-pulse"></i>Disponível para oportunidades
+            </span>
+
+            <h1 class="hero-title font-display font-bold leading-[1.02] mb-6 max-w-5xl" style="font-size: clamp(44px, 8vw, 96px);">
+                <span class="gradient-text">Adriano Cezar</span><br>
+                <span style="color: var(--text-primary);">Tessaro Junior</span>
+            </h1>
+
+            <p id="typewriter" class="typewriter hero-subtitle font-mono text-lg md:text-2xl mb-10 min-h-[40px]" style="color: var(--text-secondary);"></p>
+
+            <div class="hero-cta flex flex-wrap items-center justify-center gap-4 mb-12">
+                <!-- ✏️ PERSONALIZE: link do seu CV no Google Drive ou similar -->
+                <a href="[URL_DO_SEU_CV_NO_GOOGLE_DRIVE]" target="_blank" class="btn btn-primary btn-pulse">
+                    <i class="fas fa-download"></i> Baixar CV
+                </a>
+                <a href="#contato" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane"></i> Fale Comigo
+                </a>
+            </div>
+
+            <div class="hero-social flex items-center gap-4">
+                <a href="https://github.com/deathofc" target="_blank" aria-label="GitHub" class="social-icon">
+                    <i class="fab fa-github"></i>
+                </a>
+                <!-- ✏️ PERSONALIZE: URL do seu perfil no LinkedIn -->
+                <a href="[https://linkedin.com/in/SEU_PERFIL]" target="_blank" aria-label="LinkedIn" class="social-icon">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <!-- ✏️ PERSONALIZE: seu email real -->
+                <a href="mailto:[MEU_EMAIL@gmail.com]" aria-label="Email" class="social-icon">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <!-- Indicador de scroll -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60 animate-bounce">
+                <span class="font-mono text-xs uppercase tracking-[0.2em]" style="color: var(--text-muted);">Scroll</span>
+                <i class="fas fa-chevron-down text-xs" style="color: var(--text-muted);"></i>
+            </div>
+        </section>
+
+        <!-- ===================== SOBRE ===================== -->
+        <section id="sobre" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">01 · Sobre</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Quem está por trás<br>do código.</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal-item">
+                    <h3 class="font-display text-2xl md:text-3xl mb-4" style="color: var(--text-primary);">Olá, eu sou o Adriano.</h3>
+                    <p class="text-base md:text-lg leading-relaxed mb-4" style="color: var(--text-secondary);">
+                        Natural de <span style="color: var(--text-primary);">Passo Fundo, Rio Grande do Sul</span>. Sou um entusiasta da tecnologia movido pela paixão de criar soluções do zero e transformar ideias em realidade através do código.
+                    </p>
+                    <p class="text-base md:text-lg leading-relaxed" style="color: var(--text-secondary);">
+                        Tenho um histórico que mistura a precisão técnica da eletrônica com a visão estratégica das vendas, o que me permite olhar para o desenvolvimento de software de forma holística.
+                    </p>
+                </div>
+                <div class="reveal-item glass rounded-3xl p-8 md:p-10">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">Localização</span>
+                            <span class="font-medium" style="color: var(--text-primary);">Passo Fundo, RS</span>
+                        </div>
+                        <div class="h-px" style="background: var(--border);"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">Idade</span>
+                            <span class="font-medium" style="color: var(--text-primary);">
+                                <span id="user-age">19</span> anos
+                            </span>
+                        </div>
+                        <div class="h-px" style="background: var(--border);"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">Foco Atual</span>
+                            <span class="font-medium text-right" style="color: var(--text-primary);">Fullstack / Frontend</span>
+                        </div>
+                        <div class="h-px" style="background: var(--border);"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">Interesses</span>
+                            <span class="font-medium text-right" style="color: var(--text-primary);">Automação · Linux · Game Dev</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== FORMAÇÃO ===================== -->
+        <section id="formacao" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">02 · Educação</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Formação acadêmica.</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="reveal-item glass glass-hover rounded-3xl p-8">
+                    <span class="card-meta">2025 — 2029 · Cursando</span>
+                    <h4 class="font-display text-2xl mb-2" style="color: var(--text-primary);">Ensino Superior em Tecnologia</h4>
+                    <p class="text-base" style="color: var(--text-secondary);">Atitus Educação — 4º Semestre</p>
+                    <p class="text-sm mt-2 font-mono" style="color: var(--text-muted);">Passo Fundo, RS</p>
+                </div>
+                <div class="reveal-item glass glass-hover rounded-3xl p-8">
+                    <!-- ✏️ PERSONALIZE: período real do curso técnico -->
+                    <span class="card-meta">[ANO INÍCIO] — [ANO CONCLUSÃO]</span>
+                    <h4 class="font-display text-2xl mb-2" style="color: var(--text-primary);">Técnico em Eletrônica</h4>
+                    <!-- ✏️ PERSONALIZE: nome real da instituição técnica -->
+                    <p class="text-base" style="color: var(--text-secondary);">[NOME DA INSTITUIÇÃO TÉCNICA]</p>
+                    <!-- ✏️ PERSONALIZE: cidade e estado -->
+                    <p class="text-sm mt-2 font-mono" style="color: var(--text-muted);">[Cidade, Estado] · Sistemas embarcados e automação</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== EXPERIÊNCIA ===================== -->
+        <section id="experiencia" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">03 · Carreira</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Experiência<br>profissional.</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="reveal-item glass glass-hover rounded-3xl p-8">
+                    <!-- ✏️ PERSONALIZE: datas reais Mês/Ano — Mês/Ano -->
+                    <span class="card-meta">[MÊS/ANO] — [MÊS/ANO]</span>
+                    <h4 class="font-display text-2xl mb-2" style="color: var(--text-primary);">Técnico em Eletrônica</h4>
+                    <!-- ✏️ PERSONALIZE: nome da empresa -->
+                    <p class="text-base mb-4" style="color: var(--text-secondary);">[NOME DA EMPRESA]</p>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+                        <li class="flex gap-2"><i class="fas fa-chevron-right text-[10px] mt-1.5" style="color: var(--accent);"></i><span>Manutenção e reparo de sistemas eletrônicos complexos.</span></li>
+                        <li class="flex gap-2"><i class="fas fa-chevron-right text-[10px] mt-1.5" style="color: var(--accent);"></i><span>Análise de circuitos e implementação de melhorias técnicas.</span></li>
+                    </ul>
+                </div>
+                <div class="reveal-item glass glass-hover rounded-3xl p-8">
+                    <!-- ✏️ PERSONALIZE: datas reais Mês/Ano — Mês/Ano -->
+                    <span class="card-meta">[MÊS/ANO] — [MÊS/ANO]</span>
+                    <h4 class="font-display text-2xl mb-2" style="color: var(--text-primary);">Consultor de Vendas</h4>
+                    <!-- ✏️ PERSONALIZE: nome da empresa -->
+                    <p class="text-base mb-4" style="color: var(--text-secondary);">[NOME DA EMPRESA — Consórcio / Automotivo]</p>
+                    <ul class="space-y-2 text-sm" style="color: var(--text-muted);">
+                        <li class="flex gap-2"><i class="fas fa-chevron-right text-[10px] mt-1.5" style="color: var(--accent);"></i><span>Vendas de cotas de consórcio e atendimento ao cliente.</span></li>
+                        <li class="flex gap-2"><i class="fas fa-chevron-right text-[10px] mt-1.5" style="color: var(--accent);"></i><span>Desenvolvimento de soft skills, comunicação e negociação.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== HABILIDADES ===================== -->
+        <section id="habilidades" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">04 · Stack</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Habilidades<br>técnicas.</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="reveal-item glass rounded-3xl p-8">
+                    <h3 class="font-mono text-xs uppercase tracking-[0.15em] mb-6" style="color: var(--accent);">Frontend</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium" style="color: var(--text-primary);">HTML5 / CSS3</span><span style="color: var(--text-secondary);">90%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium" style="color: var(--text-primary);">JavaScript</span><span style="color: var(--text-secondary);">75%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="75%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-item glass rounded-3xl p-8">
+                    <h3 class="font-mono text-xs uppercase tracking-[0.15em] mb-6" style="color: var(--accent);">Backend & Lógica</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium" style="color: var(--text-primary);">Java</span><span style="color: var(--text-secondary);">70%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="70%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium" style="color: var(--text-primary);">Python / Pygame</span><span style="color: var(--text-secondary);">80%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-item glass rounded-3xl p-8">
+                    <h3 class="font-mono text-xs uppercase tracking-[0.15em] mb-6" style="color: var(--accent);">Infra & Hardware</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium" style="color: var(--text-primary);">Linux (Ubuntu/Samba4)</span><span style="color: var(--text-secondary);">85%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm"><span class="font-medium" style="color: var(--text-primary);">Arduino / Eletrônica</span><span style="color: var(--text-secondary);">90%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CURSOS ===================== -->
+        <section id="cursos" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">05 · Certificações</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Cursos &<br>Certificações.</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- ✏️ PERSONALIZE: substitua os 3 cards abaixo pelos seus cursos reais -->
+                <div class="reveal-item glass glass-hover rounded-3xl p-8">
+                    <span class="card-meta">[ANO] · [XX horas]</span>
+                    <h4 class="font-display text-xl mb-2" style="color: var(--text-primary);">[NOME DO CURSO 1]</h4>
+                    <p class="text-sm" style="color: var(--text-secondary);">[NOME DA INSTITUIÇÃO / PLATAFORMA]</p>
+                </div>
+                <div class="reveal-item glass glass-hover rounded-3xl p-8">
+                    <span class="card-meta">[ANO] · [XX horas]</span>
+                    <h4 class="font-display text-xl mb-2" style="color: var(--text-primary);">[NOME DO CURSO 2]</h4>
+                    <p class="text-sm" style="color: var(--text-secondary);">[NOME DA INSTITUIÇÃO / PLATAFORMA]</p>
+                </div>
+                <div class="reveal-item glass glass-hover rounded-3xl p-8">
+                    <span class="card-meta">[ANO] · [XX horas]</span>
+                    <h4 class="font-display text-xl mb-2" style="color: var(--text-primary);">[NOME DO CURSO 3]</h4>
+                    <p class="text-sm" style="color: var(--text-secondary);">[NOME DA INSTITUIÇÃO / PLATAFORMA]</p>
+                </div>
+                <!-- ✏️ PERSONALIZE: para adicionar mais cursos, duplique o bloco acima -->
+            </div>
+        </section>
+
+        <!-- ===================== ATIVIDADES ===================== -->
+        <section id="atividades" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">06 · Engajamento</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Atividades<br>Complementares.</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- ✏️ PERSONALIZE: substitua pelas suas atividades reais -->
+                <div class="reveal-item activity-card glass glass-hover rounded-3xl p-8 flex gap-5 items-start">
+                    <div class="activity-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div class="flex-1">
+                        <h4 class="font-display text-lg mb-2" style="color: var(--text-primary);">[TÍTULO DA ATIVIDADE 1]</h4>
+                        <span class="card-meta" style="text-transform: none; letter-spacing: 0.05em;">[ORGANIZAÇÃO] · [PERÍODO]</span>
+                        <p class="text-sm mt-2" style="color: var(--text-secondary);">[Breve descrição em 1-2 linhas sobre sua participação.]</p>
+                    </div>
+                </div>
+                <div class="reveal-item activity-card glass glass-hover rounded-3xl p-8 flex gap-5 items-start">
+                    <div class="activity-icon"><i class="fas fa-university"></i></div>
+                    <div class="flex-1">
+                        <h4 class="font-display text-lg mb-2" style="color: var(--text-primary);">[TÍTULO DA ATIVIDADE 2]</h4>
+                        <span class="card-meta" style="text-transform: none; letter-spacing: 0.05em;">[ORGANIZAÇÃO] · [PERÍODO]</span>
+                        <p class="text-sm mt-2" style="color: var(--text-secondary);">[Breve descrição em 1-2 linhas sobre sua participação.]</p>
+                    </div>
+                </div>
+                <div class="reveal-item activity-card glass glass-hover rounded-3xl p-8 flex gap-5 items-start">
+                    <div class="activity-icon"><i class="fas fa-globe"></i></div>
+                    <div class="flex-1">
+                        <h4 class="font-display text-lg mb-2" style="color: var(--text-primary);">[TÍTULO DA ATIVIDADE 3]</h4>
+                        <span class="card-meta" style="text-transform: none; letter-spacing: 0.05em;">[ORGANIZAÇÃO] · [PERÍODO]</span>
+                        <p class="text-sm mt-2" style="color: var(--text-secondary);">[Breve descrição em 1-2 linhas sobre sua participação.]</p>
+                    </div>
+                </div>
+                <!-- ✏️ PERSONALIZE: ícones sugeridos: fa-hands-helping, fa-university, fa-globe, fa-users, fa-microphone, fa-book, fa-laptop-code -->
+            </div>
+        </section>
+
+        <!-- ===================== PROJETOS ===================== -->
+        <section id="projetos" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">07 · Portfolio</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Projetos em<br>destaque.</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- ✏️ PARA ADICIONAR UM NOVO PROJETO, copie o bloco de .reveal-item.glass abaixo -->
+                <div class="reveal-item glass glass-hover rounded-3xl overflow-hidden">
+                    <div class="h-48 flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(6,182,212,0.15)); color: var(--accent);">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-display text-xl mb-2" style="color: var(--text-primary);">Bebedouro Automatizado</h4>
+                        <p class="text-sm mb-4" style="color: var(--text-secondary);">TCC com Arduino e sensores infravermelhos para economia de água.</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="project-tag">Arduino</span>
+                            <span class="project-tag">C++</span>
+                            <span class="project-tag">Sensores IR</span>
+                        </div>
+                        <div class="flex gap-4 text-sm font-medium">
+                            <!-- ✏️ PERSONALIZE: troque [NOME_REPO] pelo nome real do repositório -->
+                            <a href="https://github.com/deathofc/[NOME_REPO]" target="_blank" style="color: var(--accent);" class="hover:opacity-70 transition"><i class="fab fa-github mr-1"></i> Código</a>
+                            <!-- ✏️ PERSONALIZE: link da demo (vídeo, site ou foto) -->
+                            <a href="#" target="_blank" style="color: var(--accent-2);" class="hover:opacity-70 transition"><i class="fas fa-external-link-alt mr-1"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-item glass glass-hover rounded-3xl overflow-hidden">
+                    <div class="h-48 flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(139,92,246,0.15)); color: var(--accent-2);">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-display text-xl mb-2" style="color: var(--text-primary);">Servidor Virtualizado Linux</h4>
+                        <p class="text-sm mb-4" style="color: var(--text-secondary);">Rede entre host e VM utilizando Ubuntu Server e Samba4.</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="project-tag">Linux</span>
+                            <span class="project-tag">Ubuntu</span>
+                            <span class="project-tag">Samba4</span>
+                        </div>
+                        <div class="flex gap-4 text-sm font-medium">
+                            <!-- ✏️ PERSONALIZE: troque [NOME_REPO] pelo nome real do repositório -->
+                            <a href="https://github.com/deathofc/[NOME_REPO]" target="_blank" style="color: var(--accent);" class="hover:opacity-70 transition"><i class="fab fa-github mr-1"></i> Código</a>
+                            <!-- ✏️ PERSONALIZE: link da demo -->
+                            <a href="#" target="_blank" style="color: var(--accent-2);" class="hover:opacity-70 transition"><i class="fas fa-external-link-alt mr-1"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-item glass glass-hover rounded-3xl overflow-hidden">
+                    <div class="h-48 flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(139,92,246,0.15)); color: var(--accent-3);">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-display text-xl mb-2" style="color: var(--text-primary);">Bubble Struggle 2D</h4>
+                        <p class="text-sm mb-4" style="color: var(--text-secondary);">Jogo em Python (Pygame) com sistema de menus e movimentação.</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">Pygame</span>
+                            <span class="project-tag">2D Game</span>
+                        </div>
+                        <div class="flex gap-4 text-sm font-medium">
+                            <!-- ✏️ PERSONALIZE: troque [NOME_REPO] pelo nome real do repositório -->
+                            <a href="https://github.com/deathofc/[NOME_REPO]" target="_blank" style="color: var(--accent);" class="hover:opacity-70 transition"><i class="fab fa-github mr-1"></i> Código</a>
+                            <!-- ✏️ PERSONALIZE: link da demo (vídeo ou itch.io) -->
+                            <a href="#" target="_blank" style="color: var(--accent-2);" class="hover:opacity-70 transition"><i class="fas fa-external-link-alt mr-1"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CONTATO ===================== -->
+        <section id="contato" class="reveal max-w-6xl mx-auto px-5 py-24 md:py-32">
+            <div class="text-center mb-16">
+                <span class="section-label">08 · Conversa</span>
+                <h2 class="section-title font-display text-5xl md:text-6xl leading-[1.05]">Vamos<br>conversar?</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="reveal-item">
+                    <h3 class="font-display text-2xl mb-3" style="color: var(--text-primary);">Informações de Contato</h3>
+                    <p class="text-base mb-8" style="color: var(--text-secondary);">Estou aberto a oportunidades de estágio e projetos freelance. Vamos construir algo incrível juntos.</p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(139,92,246,0.15); color: var(--accent);">
+                                <i class="fas fa-map-marker-alt text-sm"></i>
+                            </div>
+                            <span style="color: var(--text-primary);">Passo Fundo, RS</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(139,92,246,0.15); color: var(--accent);">
+                                <i class="fas fa-envelope text-sm"></i>
+                            </div>
+                            <!-- ✏️ PERSONALIZE: seu email real -->
+                            <span style="color: var(--text-primary);">[MEU_EMAIL@gmail.com]</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: rgba(139,92,246,0.15); color: var(--accent);">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                            </div>
+                            <!-- ✏️ PERSONALIZE: WhatsApp no formato (DD) 9 XXXX-XXXX -->
+                            <span style="color: var(--text-primary);">[(DD) 9 XXXX-XXXX]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="reveal-item glass rounded-3xl p-8 space-y-4">
+                    <input type="text" placeholder="Seu Nome" required class="form-field">
+                    <input type="email" placeholder="Seu E-mail" required class="form-field">
+                    <textarea placeholder="Sua Mensagem" rows="5" class="form-field resize-none"></textarea>
+                    <button type="submit" class="btn btn-primary w-full">
+                        <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© <span id="year"></span> Adriano Cezar Tessaro Junior · Feito com código puro, design minimalista e um pouco de magia.</p>
+    </footer>
+
+    <!-- ========== Scripts externos ========== -->
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- ========== Nossos scripts ========== -->
+    <script src="js/main.js"></script>
+    <script src="js/three-scene.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
